@@ -1,0 +1,11 @@
+# Armazena os itens do carrinho da sessao (Hash: campo -> quantidade)
+HSET carrinho:sessao:abc123 produto:SMART-X10 "1" produto:CAM-BASIC-M "2"
+
+# Define TTL de 3600 segundos (1 hora) para carrinhos inativos
+EXPIRE carrinho:sessao:abc123 3600
+
+# Recupera todos os itens do carrinho
+HGETALL carrinho:sessao:abc123
+
+# Verifica quanto tempo (em segundos) resta antes de expirar
+TTL carrinho:sessao:abc123
